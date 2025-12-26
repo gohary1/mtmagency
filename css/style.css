@@ -1,0 +1,1437 @@
+/* ===========================
+   CSS Reset & Base Styles
+   =========================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: #f1efe6;
+    color: #4A4A4A;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+   /* Navigation */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 20px 0;
+    background: transparent;
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+    z-index: 1000;
+    border-bottom: 1px solid transparent;
+    box-shadow: none;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+} 
+
+
+.navbar:hover {
+     background: rgba(241, 239, 230, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(29, 29, 29, 0.08);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.02);
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 40px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 45px;
+    margin: 0;
+    padding: 0;
+    color: rgb(255, 255, 255) !important;
+}
+
+.nav-link {
+    position: relative;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    color: #000000;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 8px 4px;
+    opacity: 0.7;
+}
+
+
+.navbar:hover .nav-link {
+    opacity: 1;
+ color: #000000;
+
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #1d1d1d;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-link:hover {
+    color: #1d1d1d;
+    transform: translateY(-1px);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.nav-link.active {
+    color: #1d1d1d;
+    font-weight: 600;
+}
+
+.nav-link.active::after {
+    width: 100%;
+}  
+
+
+
+.navbar.hidden {
+    transform: translateY(-100%);
+}
+
+.navbar.scrolled {
+    background: rgba(241, 239, 230, 0.95);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+}
+
+
+
+/* ===========================
+   Hero Section
+   =========================== */
+/* .hero-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 40px 60px;
+    position: relative;
+}
+
+.hero-content {
+    text-align: center;
+    max-width: 1200px;
+}
+
+.hero-text {
+    position: relative;
+    margin-bottom: 30px;
+    margin-top: 30px;
+}
+
+.portfolio-text {
+    font-size: 250px;
+    font-weight: 700;
+    color: #afaaa7;
+    letter-spacing: -5px;
+    margin: 0 auto;
+
+    text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.4);
+}
+.hero-script {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Brush Script MT', cursive;
+    font-size: 130px;
+    color: #6B2C2C;
+    font-weight: 400;
+    white-space: nowrap;
+    margin: 0;
+} 
+/////////////////////////////////    
+*/
+
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 40px 60px;
+    position: relative;
+    
+    /* background: 
+        linear-gradient(rgba(0, 0, 0, 0.676), rgba(0, 0, 0, 0.5)),
+        url(../assets/images/founders.jpg); */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.hero-content {
+    text-align: center;
+    max-width: 1200px;
+}
+
+.hero-text {
+    position: relative;
+    margin-bottom: 30px;
+    margin-top: 30px;
+}
+
+.portfolio-text {
+    font-size: 250px;
+    font-weight: 700;
+    color: #afaaa7;
+    letter-spacing: -5px;
+    margin: 0 auto;
+    text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.6);
+}
+
+.hero-script {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Brush Script MT', cursive ;
+    font-size: 130px;
+    color: #6B2C2C;
+    font-weight: 400;
+    white-space: nowrap;
+    margin: 0;
+    width: 0;
+    overflow: hidden;
+    border-right: 3px solid #6B2C2C;
+    animation: 
+        typeAndDelete 6s steps(19) infinite,
+        blink 0.75s step-end infinite;
+}
+
+@keyframes typeAndDelete {
+    0% {
+        width: 0;
+    }
+    40% {
+        width: 20ch;
+    }
+    60% {
+        width: 20ch;
+    }
+    100% {
+        width: 0;
+    }
+}
+
+@keyframes blink {
+    50% {
+        border-color: transparent;
+    }
+}
+
+
+
+/* ===========================
+   Logo (Non-Fixed)
+   =========================== */
+.logo-scroll-container {
+    position: absolute;
+    top: 60px; 
+    left: 30px; 
+    z-index: 50; 
+}
+
+.logo-img-scroll {
+    /* Set the desired size for your logo */
+    height: 110px; 
+    width: auto;
+    padding-left: 3vw;
+}
+
+
+/* .hero-btn {
+    background-color: #FFFFFF;
+    color: #5A5A5A;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 18px 60px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.hero-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+} */
+
+
+.hero-btn {
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+    color: #5A5A5A;
+    border: 2px solid #5A5A5A;
+    padding: 18px 60px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: color 0.4s ease;
+}
+
+.hero-btn span {
+    position: relative;
+    z-index: 2;
+}
+
+/* Skewed sliding layer */
+.hero-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -130%;
+    width: 140%;
+    height: 100%;
+    background: #5A5A5A;
+    transform: skewX(-20deg);
+    transition: all 0.6s ease;
+    z-index: 1;
+}
+
+.hero-btn:hover::before {
+    left: -10%;
+}
+
+.hero-btn:hover {
+    color: #FFFFFF;
+}
+
+
+
+/* ===========================
+   About Section
+   =========================== */
+.about-section {
+    max-width: 1400px;
+    margin: 100px auto;
+    padding: 0 40px;
+}
+
+.about-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;     /* vertically center */
+    justify-items: center;   /* horizontally center */
+    margin-left: 5vw;
+}
+
+.about-title {
+    font-size: 72px;
+    font-weight: 400;
+    color: #4A4A4A;
+    margin-bottom: 40px;
+}
+
+.about-text {
+    font-size: 20px;
+    line-height: 1.5;
+    color: #5A5A5A;
+}
+
+.about-text p {
+    margin-bottom: 16px;
+}
+
+.about-image {
+    width: 100%;
+    max-width: 500px;       /* keeps it nicely sized */
+    overflow: hidden;
+    border-radius: 175px;    /* smooth edges */
+}
+
+.about-image img {
+    width: 100%;
+    height: 80%;
+    object-fit: cover;
+    display: block;
+}
+
+
+/* ===========================
+   Mission & Vision Section
+   =========================== */
+.mission-vision-section {
+    max-width: 1200px;
+    margin: 150px auto 100px;
+    padding: 0 40px;
+}
+
+.mv-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10vw;
+    margin-bottom: 80px;
+}
+
+.mv-image {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.mv-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10vw;
+    text-align: center;
+}
+
+.mv-title {
+    font-size: 48px;
+    font-weight: 800;
+    color: #4A4A4A;
+    margin-bottom: 1vh;
+}
+
+.mv-text {
+    font-size: 22px;
+    line-height: 1.6;
+    color: #5A5A5A;
+    max-width: 600px;
+    margin: 0 auto;
+    font-weight: 700;
+}
+
+/* ===========================
+   Section Badge
+   =========================== */
+.section-badge {
+    background-color: #FFFFFF;
+    color: #5A5A5A;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 15px 60px;
+    border-radius: 50px;
+    display: inline-block;
+    margin-bottom: 80px;
+}
+
+
+
+/* ===========================
+   Services Section
+   =========================== */
+.services-section {
+    max-width: 1400px;
+    margin: 120px auto 100px;
+    padding: 0 40px;
+    text-align: center;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr; /* 3 equal columns */
+    gap: 40px; /* A slightly smaller gap looks better */
+    align-items: center; /* Vertically centers everything */
+}
+.service-image {
+    width: 100%;
+    aspect-ratio: 4 / 3; 
+    object-fit: cover;
+    border-radius: 8px;
+}
+.service-content {
+    text-align: center; 
+    padding: 0 20px;
+}
+.service-title {
+    font-size: 42px;
+    font-weight: 800;
+    color: #4A4A4A;
+    margin-bottom: 20px;
+}
+
+.service-description {
+    font-size: 24px;
+    color: #6A6A6A;
+    line-height: 1.6;
+    font-weight: 600;
+}
+
+
+/* ===========================
+  Process Section
+  =========================== */
+.process-section {
+    max-width: 1400px;
+    margin: 150px auto 100px;
+    padding: 0 40px;
+    text-align: center;
+    overflow: hidden; /* Added to contain animations */
+}
+
+.process-timeline {
+    position: relative;
+    margin-top: 80px;
+    /* Adjust padding to make room for content */
+    padding-top: 300px; 
+    padding-bottom: 300px;
+}
+
+.timeline-line {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background-color: #2A2A2A;
+    transform: translateY(-50%);
+    z-index: 1;
+}
+
+.process-step {
+    position: relative;
+    display: inline-block;
+    width: 22%;
+    vertical-align: top;
+    z-index: 2;
+    /* Adjust margin for content spacing relative to the timeline */
+    margin: 0; 
+    text-align: center; /* Ensure title/description are centered */
+    /* We need to set a height for absolute positioning to work inside */
+}
+
+.step-number {
+    position: absolute;
+    left: 50%;
+    top: 50%; /* Position step number exactly on the timeline */
+    transform: translate(-50%, -50%); /* Center it precisely */
+    font-size: 24px;
+    font-weight: 600;
+    color: #2A2A2A;
+    background-color: #f1efe6; /* Match body background to "cut" the line */
+    padding: 0 10px; /* Give some padding for the number */
+    z-index: 3;
+    line-height: 1; /* Adjust line height for centering */
+}
+
+.process-title {
+    font-size: 42px;
+    font-weight: 800;
+    color: #4A4A4A;
+}
+
+.process-description {
+    font-size: 20px;
+    color: #6A6A6A;
+    line-height: 1.3;
+    font-family: 600;
+}
+
+/* --- NEW Content Positioning for Top/Bottom Steps --- */
+.step-content {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+}
+
+.step-top .step-content {
+    bottom: 120px; /* Position text block above the timeline */
+}
+
+.step-bottom .step-content {
+    top: 120px; /* Position text block below the timeline */
+}
+
+/* --- ARROW STYLING (Pseudo-elements relative to .step-number) --- */
+/* Common arrow stem styles */
+.step-number::before,
+.step-number::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    background-color: #2A2A2A;
+    z-index: -1; /* Place behind number */
+}
+
+/* UP-POINTING ARROWS (for .step-top) */
+/* Stem for Up-pointing arrow */
+.step-top .step-number::before {
+    bottom: 100%; /* Start from bottom of .step-number, move upwards */
+    height: 70px; /* This is the stem line */
+}
+
+/* Arrowhead for Up-pointing arrow */
+.step-top .step-number::after {
+    bottom: calc(100% + 70px); /* Place at end of stem (100px up from number) */
+    width: 0;
+    height: 0;
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-bottom: 20px solid #2A2A2A; /* Up-pointing arrow */
+    background: none; /* Override background-color */
+    transform: translateX(-50%) translateY(0px); /* Adjust positioning */
+}
+
+/* DOWN-POINTING ARROWS (for .step-bottom) */
+/* Stem for Down-pointing arrow */
+.step-bottom .step-number::after {
+    top: 100%; /* Start from top of .step-number, move downwards */
+    height: 70px; /* This is the stem line */
+}
+
+/* Arrowhead for Down-pointing arrow */
+.step-bottom .step-number::before {
+    top: calc(100% + 70px); /* Place at end of stem (100px down from number) */
+    width: 0;
+    height: 0;
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-top: 20px solid #2A2A2A; /* Down-pointing arrow */
+    background: none; /* Override background-color */
+    transform: translateX(-50%) translateY(0px); /* Adjust positioning */
+}
+
+/* Add this rule to move the top numbers (1 & 3) HIGHER */
+.step-top .step-number {
+    transform: translate(-50%, calc(-50% + 5px));
+}
+
+/* Add this rule to move the bottom numbers (2 & 4) LOWER */
+.step-bottom .step-number {
+    transform: translate(-50%, calc(-50% + 20px));
+}
+
+/* ===========================
+  ANIMATION CSS
+  =========================== */
+
+/* --- Keyframes --- */
+@keyframes animate-line {
+    from { transform: translateY(-50%) scaleX(0); }
+    to   { transform: translateY(-50%) scaleX(1); }
+}
+
+/* Stems growing (now `height` property) */
+@keyframes animate-stem-up {
+    from { height: 0; }
+    to   { height: 70px; }
+}
+@keyframes animate-stem-down {
+    from { height: 0; }
+    to   { height: 70px; }
+}
+
+/* Arrowheads fading in */
+@keyframes animate-arrowhead {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* Text content fading in */
+@keyframes fade-in-up {
+    from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+    to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+@keyframes fade-in-down {
+    from { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+    to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* --- Initial States (Before Animation) --- */
+.timeline-line {
+    transform: translateY(-50%) scaleX(0);
+    transform-origin: left;
+}
+
+/* Up-stem */
+.step-top .step-number::before { height: 0; }
+/* Up-arrowhead */
+.step-top .step-number::after { opacity: 0; }
+
+/* Down-stem */
+.step-bottom .step-number::after { height: 0; }
+/* Down-arrowhead */
+.step-bottom .step-number::before { opacity: 0; }
+
+/* NEW Initial state for step content */
+.step-content {
+    opacity: 0;
+}
+.step-top .step-content {
+    transform: translateX(-50%) translateY(20px); /* Start lower */
+}
+.step-bottom .step-content {
+    transform: translateX(-50%) translateY(-20px); /* Start higher */
+}
+
+
+/* --- Animation Triggers --- */
+.process-section.is-visible .timeline-line {
+    animation: animate-line 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* Stems */
+.process-section.is-visible .step-top .step-number::before {
+    animation: animate-stem-up 0.5s ease-out forwards;
+    animation-delay: 0.8s;
+}
+.process-section.is-visible .step-bottom .step-number::after {
+    animation: animate-stem-down 0.5s ease-out forwards;
+    animation-delay: 0.8s;
+}
+
+/* Arrowheads */
+.process-section.is-visible .step-top .step-number::after {
+    animation: animate-arrowhead 0.3s ease-in forwards;
+    animation-delay: 1.3s;
+}
+.process-section.is-visible .step-bottom .step-number::before {
+    animation: animate-arrowhead 0.3s ease-in forwards;
+    animation-delay: 1.3s;
+}
+
+/* Text Content (Staggered fade-in) */
+.process-section.is-visible .step-top .step-content {
+    animation: fade-in-up 0.5s ease-out forwards;
+}
+.process-section.is-visible .step-bottom .step-content {
+    animation: fade-in-down 0.5s ease-out forwards;
+}
+
+/* Stagger the text fade-in for a nice effect */
+.process-section.is-visible .process-step:nth-child(1) .step-content { animation-delay: 1.5s; }
+.process-section.is-visible .process-step:nth-child(2) .step-content { animation-delay: 1.7s; }
+.process-section.is-visible .process-step:nth-child(3) .step-content { animation-delay: 1.9s; }
+.process-section.is-visible .process-step:nth-child(4) .step-content { animation-delay: 2.1s; }
+
+
+
+
+/* ===========================
+   Why MTM Section
+   =========================== */
+.why-mtm-section {
+    max-width: 1400px;
+    margin: -50px auto 100px;
+    padding: 0 40px;
+    text-align: center;
+}
+
+/* Section Badge */
+.section-badge {
+    background-color: #FFFFFF;
+    color: #5A5A5A;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 15px 50px;
+    border-radius: 50px;
+    display: inline-block;
+    margin-bottom: 30px;
+}
+
+/* Grid Layout */
+.why-mtm-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 80px;
+}
+
+.why-mtm-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.why-mtm-image {
+    width: 100%;
+    max-width: 350px;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 100px;
+    margin-bottom: 40px;
+}
+
+.why-mtm-text {
+    font-size: 20px;
+    line-height: 1.7;
+    color: #5A5A5A;
+    text-align: center;
+    max-width: 550px;
+    font-weight: 500;
+}
+
+/* ===========================
+   Footer Section
+   =========================== */
+.footer-section {
+    max-width: 1400px;
+    margin: 150px auto 0;
+    padding: 80px 40px 0; /* CHANGED - Bottom padding removed */
+    text-align: center;
+}
+
+.footer-title {
+    font-size: 48px;
+    font-weight: 700;
+    color: #5A5A5A;
+    margin-bottom: 80px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+/* Phone Mockup */
+.footer-phone {
+    display: flex;
+    justify-content: flex-end; /* CHANGED from center */
+    align-items: center;
+    padding-right: 20px; /* ADDED - pushes phone slightly away from the edge */
+}
+.phone-mockup {
+    max-width: 350px;
+    width: 100%;
+    height: auto;
+}
+
+.footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    align-items: flex-start;
+    position: relative; /* ADDED - for z-index and margin to work */
+    z-index: 2; /* ADDED - to ensure it's on top of the phone */
+    margin-left: -220px; /* ADDED - This pulls the block left */
+    margin-top: 28vh;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background-color: #FFFFFF;
+    padding: 7.5px 10px;
+    border-radius: 4px;
+    width: 35vw; 
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.5);
+}
+.contact-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f1efe6;
+    border-radius: 8px;
+    flex-shrink: 0;
+    box-shadow: 4px 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+.contact-icon img {
+    width: 30px;
+    height: 30px;
+}
+
+.contact-info {
+    flex: 1;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 500;
+    color: #2A2A2A;
+}
+
+.contact-info a {
+    color: #2A2A2A;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-info a:hover {
+    color: #6B2C2C;
+}
+
+.separator {
+    margin: 0 10px;
+    color: #2A2A2A;
+}
+/* ===========================
+  On-Scroll Animations
+  =========================== */
+
+/* --- Logo: Shrinks in --- */
+.logo-scroll-container {
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.8s ease, transform 0.8s ease; /* Changed from 0.5s */
+}
+.logo-scroll-container.is-visible {
+    opacity: 1;
+    transform: scale(1);
+    transition-delay: 0.5s;
+}
+/* --- Hero: Text Slides Up --- */
+
+/* For .portfolio-text (no initial transform) */
+.hero-text .portfolio-text {
+    opacity: 0;
+    transform: translateY(120px);
+    transition: opacity 1.1s ease-out, transform 1.1s ease-out; /* Changed from 0.8s */
+}
+.hero-section.is-visible .hero-text .portfolio-text {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.4s;
+}
+
+
+/* For .hero-script (maintains its centering) */
+.hero-text .hero-script {
+    opacity: 0;
+    /* Start centered, THEN move it down 60px */
+    transform: translate(-50%, -50%) translateY(120px);
+    transition: opacity 1.1s ease-out, transform 1.1s ease-out; /* Changed from 0.8s */
+}
+.hero-section.is-visible .hero-text .hero-script {
+    opacity: 1;
+    /* End at its final centered position */
+    transform: translate(-50%, -50%) translateY(0); 
+    transition-delay: 0.8s;
+}
+
+/* --- Hero: Button Fades In --- */
+.hero-btn {
+    opacity: 0;
+    transition: opacity 1.3s ease-out; /* Changed from 1s */
+}
+.hero-section.is-visible .hero-btn {
+    opacity: 1;
+    transition-delay: 0.6s;
+}
+
+/* --- About: Title Slides Down --- */
+.about-title {
+    opacity: 0;
+    transform: translateY(-80px);
+    transition: opacity 1.1s ease-out, transform 1.1s ease-out; /* Changed from 0.8s */
+}
+.about-section.is-visible .about-title {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.1s;
+}
+
+/* --- About: Text Slides Right --- */
+.about-text {
+    opacity: 0;
+    transform: translateX(-80px);
+    transition: opacity 1.1s ease-out, transform 1.1s ease-out; /* Changed from 0.8s */
+}
+.about-section.is-visible .about-text {
+    opacity: 1;
+    transform: translateX(0);
+    transition-delay: 0.3s;
+}
+
+/* --- About: Image Fades In --- */
+.about-image {
+    opacity: 0;
+    transition: opacity 1.3s ease-out; /* Changed from 1s */
+}
+.about-section.is-visible .about-image {
+    opacity: 1;
+    transition-delay: 0.5s;
+}
+
+/* --- Mission/Vision: Images Slide Up --- */
+.mv-images .mv-image {
+    opacity: 0;
+    transform: translateY(80px);
+    transition: opacity 1.1s ease-out, transform 1.1s ease-out; /* Changed from 0.8s */
+}
+.mission-vision-section.is-visible .mv-images .mv-image:nth-child(1) {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.2s;
+}
+.mission-vision-section.is-visible .mv-images .mv-image:nth-child(2) {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.4s;
+}
+
+/* --- Mission/Vision: Text Slides --- */
+.mv-content .mv-item:nth-child(1) { /* Mission */
+    opacity: 0;
+    transform: translateX(-60px);
+    transition: opacity 1.1s ease-out, transform 1.1s ease-out; /* Changed from 0.8s */
+}
+.mission-vision-section.is-visible .mv-content .mv-item:nth-child(1) {
+    opacity: 1;
+    transform: translateX(0);
+    transition-delay: 0.6s;
+}
+
+.mv-content .mv-item:nth-child(2) { /* Vision */
+    opacity: 0;
+    transform: translateX(80px);
+    transition: opacity 1.1s ease-out, transform 1.1s ease-out; /* Changed from 0.8s */
+}
+.mission-vision-section.is-visible .mv-content .mv-item:nth-child(2) {
+    opacity: 1;
+    transform: translateX(0);
+    transition-delay: 0.6s;
+}
+
+/* --- Services: Badge Slides Down --- */
+.services-section .section-badge {
+    opacity: 0;
+    transform: translateY(-80px);
+    transition: opacity 1.1s ease-out, transform 1.1s ease-out; /* Changed from 0.8s */
+}
+.services-section.is-visible .section-badge {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Services: Grid Items --- */
+.services-grid .service-image {
+    opacity: 0;
+    transform: translateY(100px);
+    transition: opacity 1.1s ease-out, transform 1.1s ease-out; /* Changed from 0.8s */
+}
+.services-grid .service-content {
+    opacity: 0;
+    transform: translateX(-60px);
+    transition: opacity 1.1s ease-out, transform 1.1s ease-out; /* Changed from 0.8s */
+}
+
+.services-section.is-visible .service-image,
+.services-section.is-visible .service-content {
+    opacity: 1;
+    transform: none;
+}
+
+/* --- Services: Staggering Delays --- */
+.services-section.is-visible .services-grid img:nth-of-type(1) { transition-delay: 0.1s; }
+.services-section.is-visible .services-grid .service-content:nth-of-type(1) { transition-delay: 0.2s; }
+.services-section.is-visible .services-grid img:nth-of-type(2) { transition-delay: 0.2s; }
+.services-section.is-visible .services-grid .service-content:nth-of-type(2) { transition-delay: 0.3s; }
+.services-section.is-visible .services-grid img:nth-of-type(3) { transition-delay: 0.3s; }
+.services-section.is-visible .services-grid .service-content:nth-of-type(3) { transition-delay: 0.4s; }
+.services-section.is-visible .services-grid img:nth-of-type(4) { transition-delay: 0.4s; }
+.services-section.is-visible .services-grid .service-content:nth-of-type(4) { transition-delay: 0.5s; }
+.services-section.is-visible .services-grid img:nth-of-type(5) { transition-delay: 0.5s; }
+.services-section.is-visible .services-grid .service-content:nth-of-type(5) { transition-delay: 0.6s; }
+.services-section.is-visible .services-grid img:nth-of-type(6) { transition-delay: 0.6s; }
+.services-section.is-visible .services-grid .service-content:nth-of-type(6) { transition-delay: 0.7s; }
+
+/* --- Why MTM: Badge & Images Slide Down --- */
+.why-mtm-section .section-badge,
+.why-mtm-grid .why-mtm-image {
+    opacity: 0;
+    transform: translateY(-60px);
+    transition: opacity 1.1s ease-out, transform 1.1s ease-out; /* Changed from 0.8s */
+}
+.why-mtm-section.is-visible .section-badge {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.1s;
+}
+.why-mtm-section.is-visible .why-mtm-grid .why-mtm-image:nth-of-type(1) {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.3s;
+}
+.why-mtm-section.is-visible .why-mtm-grid .why-mtm-image:nth-of-type(2) {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.5s;
+}
+
+/* --- Why MTM: Text Slides Up --- */
+.why-mtm-text {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: opacity 1.1s ease-out, transform 1.1s ease-out; /* Changed from 0.8s */
+}
+.why-mtm-section.is-visible .why-mtm-card:nth-of-type(1) .why-mtm-text {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.4s;
+}
+.why-mtm-section.is-visible .why-mtm-card:nth-of-type(2) .why-mtm-text {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.6s;
+}
+
+/* --- Footer: Title Fades In --- */
+.footer-title {
+    opacity: 0;
+    transition: opacity 1.3s ease-out; /* Changed from 1s */
+}
+.footer-section.is-visible .footer-title {
+    opacity: 1;
+    transition-delay: 0.1s;
+}
+
+/* --- Footer: Phone Slides Up --- */
+.phone-mockup {
+    opacity: 0;
+    transform: translateY(70px);
+    transition: opacity 1.1s ease-out, transform 1.1s ease-out; /* Changed from 0.8s */
+}
+.footer-section.is-visible .phone-mockup {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.2s;
+}
+
+/* --- Footer: Contact Items Slide Right --- */
+.contact-item {
+    opacity: 0;
+    transform: translateX(-70px);
+    transition: opacity 1.1s ease-out, transform 1.1s ease-out; /* Changed from 0.8s */
+}
+.footer-section.is-visible .contact-item {
+    opacity: 1;
+    transform: translateX(0);
+}
+.footer-section.is-visible .contact-item:nth-of-type(1) { transition-delay: 0.4s; }
+.footer-section.is-visible .contact-item:nth-of-type(2) { transition-delay: 0.5s; }
+.footer-section.is-visible .contact-item:nth-of-type(3) { transition-delay: 0.6s; }
+
+
+/*--------------------------------------*/
+
+/* =========================================
+   MOBILE RESPONSIVENESS (UPDATED)
+   Add to the very bottom of style.css
+   ========================================= */
+@media screen and (max-width: 768px) {
+    
+    /* --- 1. Global: KILL HORIZONTAL SCROLL --- */
+    html, body {
+        width: 100%;
+        overflow-x: hidden !important; /* Forces screen to stay fixed */
+        position: relative;
+    }
+    /* --- 1. Global & Nav --- */
+    body { overflow-x: hidden; }
+    .page-content, .about-section, .services-section, .process-section, .why-mtm-section, .footer-section {
+        padding-left: 20px; padding-right: 20px; margin: 50px auto;
+    }
+    .nav-container { justify-content: center; }
+    /* .nav-links { gap: 15px; padding: 0; }
+    .nav-link { font-size: 14px; } */
+
+    /* --- 2. Hero --- */
+    .hero-section { min-height: 70vh; padding-top: 120px; }
+    .hero-btn { padding: 13px 38px;}
+    .hero-text .portfolio-text { font-size: 80px; }
+    .hero-text .hero-script { font-size: 37px; width: 100%; }
+    .logo-scroll-container { left: 30%; transform: translateX(-50%); top: 50px; padding-left: 0; }
+    .logo-img-scroll { height: 70px; }
+
+    /* -- Mission & Vision (SIDE-BY-SIDE FIX) --- */
+    .mission-vision-section {
+        padding: 0 15px; /* Tighten padding to fit 2 cols */
+    }
+    .mv-images {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* Force 2 columns */
+        gap: 15px; /* Smaller gap */
+        margin-bottom: 20px;
+    }
+    .mv-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* Force 2 columns to match images */
+        gap: 15px;
+    }
+    .mv-image {
+        height: 150px; /* Force shorter height */
+    }
+    .mv-title {
+        font-size: 20px; /* Smaller title to fit */
+    }
+    .mv-text {
+        font-size: 13px; /* Smaller text to fit */
+        line-height: 1.4;
+    }
+
+    /* --- 4. Other Sections --- */
+    .about-container { grid-template-columns: 1fr; margin-left: 0; }
+    .about-title { font-size: 42px; }
+    .about-image { border-radius: 50px; }
+    .services-grid { grid-template-columns: 1fr; }
+    
+    /* Process Timeline (Stacked) */
+    .step-number{ font-size: 20px;}
+    .process-description{font-size: 12px; font-weight: 600;}
+    .process-title{font-size: 25px;}
+    /* Why MTM & Footer */
+    .why-mtm-grid, .footer-content { grid-template-columns: 1fr; gap: 40px; }
+    .footer-phone { justify-content: center; padding-right: 0; }
+    .phone-mockup { max-width: 250px; }
+    .footer-contact { margin-left: 0; margin-top: 0; width: 100%; }
+    .contact-item { width: 100%; max-width: 100%; }
+
+
+    /* ABOUT SECTION (Side-by-Side) --- */
+    .about-container {
+        display: grid;
+        /* Text gets ~55%, Image gets ~40% */
+        grid-template-columns: 1.3fr 1fr !important; 
+        gap: 15px;
+        align-items: center; 
+        margin-left: 0;
+    }
+    .about-content {
+        text-align: left;
+    }
+    .about-title {
+        font-size: 24px; 
+        margin-bottom: 10px;
+    }
+    .about-text {
+        font-size: 10px; /* Scaled down to fit side-by-side */
+        line-height: 1.4;
+    }
+    .about-text p { margin-bottom: 8px; }
+    
+    .about-image {
+        width: 100%;
+        height: auto;
+        border-radius: 20px; 
+        margin: 0;
+    }
+
+    /* --MISSION & VISION (Side-by-Side) --- */
+    .mission-vision-section { margin-top: 60px; padding: 0 10px; }
+    .mv-images {
+        display: grid;
+        grid-template-columns: 1fr 1fr; 
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+    .mv-image { height: 100px; border-radius: 8px; }
+    .mv-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr; 
+        gap: 10px;
+    }
+    .mv-title { font-size: 18px; margin-bottom: 5px; }
+    .mv-text { font-size: 11px; line-height: 1.3; font-weight: 500; }
+
+    /* -- SERVICES (Image /Left | Text Right) --- */
+    .services-grid {
+        display: grid;
+        /* Image fixed width | Text takes remaining space */
+        grid-template-columns: 90px 1fr !important; 
+        gap: 20px 15px; 
+        text-align: left;
+        align-items: center;
+    }
+    
+    .service-image {
+        width: 90px;
+        height: 90px;
+        object-fit: cover;
+        border-radius: 8px;
+        margin-bottom: 0; 
+    }
+    
+    .service-content {
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    .service-title {
+        font-size: 16px; 
+        margin-bottom: 5px;
+        text-align: left;
+    }
+    .service-description {
+        font-size: 12px;
+        line-height: 1.3;
+        text-align: left;
+    }
+
+/* -- SERVICES RE-ORDERING FIX --- */
+    
+    /* 1. Marketing (Correct in HTML) */
+    .services-grid img:nth-of-type(1) { order: 1; }
+    .services-grid div:nth-of-type(1) { order: 2; }
+
+    /* 2. Branding (Swap Needed) */
+    /* The HTML has "Branding" text as #2, but "Branding" image is #3 */
+    .services-grid img:nth-of-type(3) { order: 3; } /* Branding Image */
+    .services-grid div:nth-of-type(2) { order: 4; } /* Branding Text */
+
+    /* 3. Content Creation (Swap Needed) */
+    /* The HTML has "Content" text as #3, but "Content" image is #2 */
+    .services-grid img:nth-of-type(2) { order: 5; } /* Content Image */
+    .services-grid div:nth-of-type(3) { order: 6; } /* Content Text */
+
+    /* 4. Financial Plans (Swap Needed) */
+    /* Text is #4, but Image is #6 */
+    .services-grid img:nth-of-type(6) { order: 7; } /* Financial Image */
+    .services-grid div:nth-of-type(4) { order: 8; } /* Financial Text */
+
+    /* 5. Photoshoots (Swap Needed) */
+    /* Text is #5, but Image is #4 */
+    .services-grid img:nth-of-type(4) { order: 9; }  /* Photoshoot Image */
+    .services-grid div:nth-of-type(5) { order: 10; } /* Photoshoot Text */
+
+    /* 6. Models (Swap Needed) */
+    /* Text is #6, but Image is #5 */
+    .services-grid img:nth-of-type(5) { order: 11; } /* Models Image */
+    .services-grid div:nth-of-type(6) { order: 12; } /* Models Text */
+
+    /* - WHY MTM (Side-by-Side) --- */
+    .why-mtm-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr !important; /* 2 Columns */
+        gap: 10px;
+        margin-top: 40px;
+    }
+    .why-mtm-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .why-mtm-image {
+        width: 100%;
+        height: 160px; 
+        object-fit: cover;
+        border-radius: 20px;
+        margin-bottom: 15px;
+    }
+    .why-mtm-text {
+        font-size: 10px; 
+        line-height: 1.3;
+        font-weight: 500;
+        max-width: 100%;
+    }
+    /* --- 8. Footer (Match Overlapping Photo) --- */
+    
+    .footer-content { 
+        display: flex !important; 
+        flex-direction: row !important; /* Keep side-by-side */
+        align-items: center; /* Vertically center relative to each other */
+        justify-content: center;
+        gap: 0; /* Remove gap so we can control overlap manually */
+        overflow: visible; /* Allow the elements to overlap without cutting off */
+    }
+    
+    /* LEFT SIDE: The Phone */
+    .footer-phone { 
+        width: 55%; /* Take up slightly more than half the width */
+        display: flex;
+        justify-content: flex-end; /* Push phone to the right edge of this container */
+        padding: 0;
+        margin: 0;
+    }
+    
+    .phone-mockup { 
+        width: 140%; /* Make the phone look "Big" relative to the container */
+        max-width: 240px; 
+        height: auto;
+        /* Optional: Nudge phone slightly left to center the composition */
+        transform: translateX(-10px); 
+    }
+    
+    /* RIGHT SIDE: The Contact Cards */
+    .footer-contact { 
+        width: 60%; /* Take up remaining space */
+        display: flex;
+        flex-direction: column;
+        gap: 15px; /* Space between cards */
+        
+        /* CRITICAL OVERLAP LOGIC */
+        margin: 0 !important;
+        margin-left: -100px !important; /* Pulls cards LEFT over the phone */
+        margin-top: 150px !important;   /* Pushes cards DOWN to bottom half */
+        
+        position: relative;
+        z-index: 10; /* Ensures cards sit ON TOP of the phone */
+    }
+    
+    .contact-item { 
+        width: 220px; /* Fixed width to ensure text fits */
+        padding: 10px 12px;
+        border-radius: 4px;
+        background: #fff;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15); /* Stronger shadow for depth */
+        
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        
+        /* Reset animations so they don't hide */
+        opacity: 1; 
+    }
+    
+    .contact-info { 
+        font-size: 12px; /* Smaller text to fit narrow cards */
+        font-weight: 800;
+        line-height: 1.3;
+        white-space: nowrap; /* Keep on one line if possible */
+    }
+    
+    /* Hide the extra separator pipe | on mobile to save space */
+    .contact-info .separator {
+        display: none;
+    }
+    /* Force phone numbers to stack if needed */
+    .contact-info a {
+        display: block;
+    }
+
+}
+
+@media screen and (max-width: 400px) {
+      .logo-scroll-container { left: 25%; transform: translateX(-50%); top: 50px; padding-left: 0; }
+
+}
